@@ -35,11 +35,24 @@ function ChatApp() {
       color: COLORS[userIndex],
       time: new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date()),
       likes: 0,
+      liked: false,
     }]);
     setDraft('');
     setShowEmoji(false);
     setShowMentions(false);
     inputRef.current?.focus();
+  }
+
+  function toggleLike(id) {
+    setMessages((all) => all.map((item) => {
+      if (item.id !== id) return item;
+      const isLiked = !item.liked;
+      return {
+        ...item,
+        liked: isLiked,
+        likes: isLiked ? item.likes + 1 : Math.max(0, item.likes - 1),
+      };
+    }));
   }
 
   function updateDraft(value) {
@@ -85,8 +98,8 @@ function ChatApp() {
                 <div className="message-meta"><strong>{message.user}</strong><time>{message.time}</time></div>
                 <div className="bubble-row">
                   <p className="bubble">{message.text}</p>
-                  <button className={`like-button ${message.likes ? 'liked' : ''}`} onClick={() => setMessages((all) => all.map((item) => item.id === message.id ? { ...item, likes: item.likes + 1 } : item))} aria-label={`Like ${message.user}'s message, ${message.likes} likes`}>
-                    <Heart size={16} fill={message.likes ? 'currentColor' : 'none'} /><span>{message.likes}</span>
+                  <button className={`like-button ${message.liked ? 'liked' : ''}`} onClick={() => toggleLike(message.id)} aria-label={`Like ${message.user}'s message, ${message.likes} likes`}>
+                    <Heart size={16} fill={message.liked ? 'currentColor' : 'none'} /><span>{message.likes}</span>
                   </button>
                 </div>
               </div>
