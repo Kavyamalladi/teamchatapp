@@ -4,12 +4,52 @@ import './App.css';
 
 const USERS = ['Alan', 'Bob', 'Carol', 'Dean', 'Elin'];
 const COLORS = ['#5077df', '#e58b51', '#9c70ca', '#3c9b83', '#d55b7b'];
-const EMOJIS = ['😊', '🎉', '👍', '❤️', '😂', '🤔'];
+
+const EMOJI_CATEGORIES = {
+  '😊 Smileys': [
+    '😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃',
+    '😉', '😊', '😇', '🥰', '😍', '🤩', '😘', '😗', '😚', '😙',
+    '😋', '😛', '😜', '🤪', '😝', '🤑', '🤗', '🤭', '🤫', '🤔',
+    '🤐', '🤨', '😐', '😑', '😶', '😏', '😒', '🙄', '😬', '🤥',
+    '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤕', '🤢', '🤮',
+    '🤧', '🥵', '🥶', '🥴', '😵', '🤯', '🤠', '🥳', '😎', '🤓',
+    '🧐', '😕', '😟', '🙁', '😮', '😯', '😲', '😳', '🥺', '😦',
+    '😧', '😨', '😰', '😥', '😢', '😭', '😱', '😖', '😣', '😞'
+  ],
+  '👋 Gestures': [
+    '👍', '👎', '👏', '🙌', '👐', '🤲', '🤝', '🙏', '✌️', '🤞',
+    '🤟', '🤘', '🤙', '👈', '👉', '👆', '👇', '☝️', '👋', '🤚',
+    '🖐️', '✋', '🖖', '👌', '🤌', '🤏', '✊', '👊', '🤛', '🤜',
+    '✍️', '💅', '🤳', '💪', '🦾', '👂', '👃', '👀', '👁️', '🧠'
+  ],
+  '❤️ Hearts': [
+    '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔',
+    '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '💟', '💌',
+    '💋', '🫀', '🫶', '😻', '🏩', '🌹', '💐', '🌺', '🌸', '🌷'
+  ],
+  '🎉 Celebrate': [
+    '🎉', '🎊', '🎈', '🎂', '🎁', '🏆', '🥇', '🥈', '🥉', '🏅',
+    '🎖️', '🎫', '🎟️', '🪄', '🎯', '🎮', '🎲', '🧩', '🎨', '🎭',
+    '🎪', '🎤', '🎧', '🎼', '🎹', '🥁', '🎷', '🎺', '🎸', '🪕'
+  ],
+  '✨ Symbols': [
+    '✨', '⭐', '🌟', '💫', '🔥', '💥', '💯', '💢', '💬', '💭',
+    '🗯️', '💤', '⚡', '🌈', '☀️', '🌙', '💡', '🔔', '📢', '📌',
+    '📍', '🚀', '🛸', '🔮', '🧿', '💎', '👑', '🔑', '🏷️', '📦'
+  ],
+  '🍔 Food': [
+    '☕', '🍵', '🧃', '🥤', '🧋', '🍺', '🍻', '🥂', '🍷', '🍕',
+    '🍔', '🍟', '🌭', '🍿', '🥓', '🥞', '🧇', '🧀', '🥗', '🍝',
+    '🍜', '🍲', '🍛', '🍣', '🍱', '🥟', '🍰', '🎂', '🧁', '🍦',
+    '🍩', '🍪', '🍫', '🍬', '🍭', '🍓', '🍒', '🍎', '🍉', '🥑'
+  ]
+};
 
 function ChatApp() {
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
   const [showEmoji, setShowEmoji] = useState(false);
+  const [selectedEmojiCat, setSelectedEmojiCat] = useState('😊 Smileys');
   const [showMentions, setShowMentions] = useState(false);
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
@@ -68,7 +108,6 @@ function ChatApp() {
 
   function addEmoji(emoji) {
     setDraft((value) => `${value}${emoji}`);
-    setShowEmoji(false);
     inputRef.current?.focus();
   }
 
@@ -114,7 +153,45 @@ function ChatApp() {
             <div className="composer-tools">
               <div className="tool-wrap">
                 <button type="button" className="tool-button" aria-label="Choose an emoji" onClick={() => { setShowEmoji(!showEmoji); setShowMentions(false); }}><Smile size={19} /></button>
-                {showEmoji && <div className="popover emoji-popover">{EMOJIS.map((emoji) => <button type="button" key={emoji} onClick={() => addEmoji(emoji)}>{emoji}</button>)}</div>}
+                {showEmoji && (
+                  <div className="popover emoji-popover">
+                    <div className="emoji-popover-header">
+                      <span className="popover-label">Choose an emoji</span>
+                      <button 
+                        type="button" 
+                        className="emoji-close-btn" 
+                        onClick={() => setShowEmoji(false)}
+                        aria-label="Close emoji picker"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <div className="emoji-categories">
+                      {Object.keys(EMOJI_CATEGORIES).map((cat) => (
+                        <button
+                          type="button"
+                          key={cat}
+                          className={`emoji-cat-btn ${selectedEmojiCat === cat ? 'active' : ''}`}
+                          onClick={() => setSelectedEmojiCat(cat)}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="emoji-grid-scroll">
+                      {EMOJI_CATEGORIES[selectedEmojiCat].map((emoji, index) => (
+                        <button 
+                          type="button" 
+                          key={`${emoji}-${index}`} 
+                          onClick={() => addEmoji(emoji)}
+                          aria-label={emoji}
+                        >
+                          {emoji}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
               <span className="tool-divider" />
               <span className="shortcut">Enter to send</span>

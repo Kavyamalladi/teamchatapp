@@ -347,25 +347,102 @@
 }
 
 .emoji-popover {
+  width: 320px;
+  max-width: 90vw;
   display: flex;
-  gap: 0.25rem;
-  padding: 0.375rem 0.5rem;
+  flex-direction: column;
+  padding: 0.5rem;
+  box-sizing: border-box;
 }
 
-.emoji-popover button {
+.emoji-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem 0.375rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.emoji-close-btn {
   background: transparent;
   border: none;
-  font-size: 1.125rem;
+  font-size: 0.8125rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  line-height: 1;
+}
+
+.emoji-close-btn:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.emoji-categories {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.375rem 0.125rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.emoji-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.emoji-cat-btn {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.emoji-cat-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.emoji-cat-btn.active {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.emoji-grid-scroll {
+  max-height: 175px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  padding: 0.375rem 0.125rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.emoji-grid-scroll button {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
   cursor: pointer;
   padding: 0.25rem;
   border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
   transition: transform 0.1s, background-color 0.1s;
 }
 
-.emoji-popover button:hover {
+.emoji-grid-scroll button:hover {
   background: #f1f5f9;
-  transform: scale(1.2);
+  transform: scale(1.25);
 }
 
 .mention-popover {
