@@ -381,14 +381,10 @@
 
 .emoji-categories {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   padding: 0.375rem 0.125rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.emoji-categories::-webkit-scrollbar {
-  display: none;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .emoji-cat-btn {
